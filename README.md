@@ -50,14 +50,6 @@ Git, GitHub, Linux, Postman, Swagger, Figma, Prisma ORM, Hangfire
   <img height="165" src="https://github-readme-streak-stats.herokuapp.com/?user=geffaa&theme=midnight-purple&hide_border=false" />
 </p>
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=geffaa&theme=midnight-purple&hide_border=false&include_all_commits=true&count_private=false&layout=compact" />
-</p>
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=geffaa&theme=algolia&no-frame=true&row=1&column=6" />
-</p>
-
 ---
 
 ## Contribution Snake
