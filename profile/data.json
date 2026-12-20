@@ -1,0 +1,477 @@
+{
+  "login": "geffaa",
+  "name": "Yodhimas Geffananda",
+  "role": "Fullstack Software Engineer",
+  "tagline": "I build production systems end to end: payments, CRMs, commerce, AI features and the backends that keep them honest.",
+  "site": "https://yodhimasgeffananda.com",
+  "email": "yodhimas02@gmail.com",
+  "linkedin": "https://linkedin.com/in/yodhimas-geffananda",
+  "roles": [
+    "Fullstack Software Engineer",
+    "Backend in Go, Java and .NET",
+    "AI features that cite their sources",
+    "Web3 and smart contracts"
+  ],
+  "now": {
+    "title": "Fullstack Software Engineer at POSe.id",
+    "lines": [
+      "Shipping PPOB, QRIS and merchant tools for Indonesian small businesses",
+      "Building portfolio-grade systems in Go, Java, Laravel and Next.js",
+      "Open to freelance work: CRMs, e-commerce, Odoo and AI features"
+    ]
+  },
+  "experience": [
+    {
+      "company": "POSe.id",
+      "role": "Fullstack Software Engineer",
+      "period": "Sep 2026 - now"
+    },
+    {
+      "company": "Sajiwa Foundation",
+      "role": "Software Engineer",
+      "period": "Dec 2025 - now"
+    },
+    {
+      "company": "Suitmedia",
+      "role": "Backend Developer → Junior SE",
+      "period": "Aug 2025 - Sep 2026"
+    },
+    {
+      "company": "Wesclic Indonesia Neotech",
+      "role": "Fullstack and Web Developer",
+      "period": "Aug 2024 - Jul 2025"
+    }
+  ],
+  "education": {
+    "school": "Universitas Gadjah Mada",
+    "degree": "Software Engineering",
+    "detail": "GPA 3.82 / 4.00",
+    "awards": [
+      "2nd Place, elevAIte Indonesia Hackathon 2025",
+      "Top 10 finalist, SleepSense IoT + AI"
+    ]
+  },
+  "projects": [
+    {
+      "id": "hypertek100",
+      "name": "Hypertek100",
+      "tag": "Web3 gaming",
+      "desc": "Gaming platform with an NFT marketplace on Base mainnet, Stripe payments and on-chain trading.",
+      "tech": [
+        "Next.js",
+        "Solidity",
+        "Base"
+      ],
+      "url": "https://yodhimasgeffananda.com/portfolio/hypertek100"
+    },
+    {
+      "id": "payment-guard",
+      "name": "Payment Guard",
+      "tag": "Fintech",
+      "desc": "SNAP-compliant payment aggregator with a real-time fraud and AML rule engine and a double-entry ledger.",
+      "tech": [
+        "Java",
+        "Spring Boot",
+        "Kafka"
+      ],
+      "url": "https://yodhimasgeffananda.com/portfolio/payment-guard"
+    },
+    {
+      "id": "omnichannel",
+      "name": "Omnichannel",
+      "tag": "Realtime",
+      "desc": "Customer support gateway: WebSocket agents, least-busy routing and Redis-backed presence.",
+      "tech": [
+        "Go",
+        "Redis",
+        "WebSocket"
+      ],
+      "url": "https://yodhimasgeffananda.com/portfolio/omnichannel-engagement"
+    },
+    {
+      "id": "quayside",
+      "name": "Quayside",
+      "tag": "AI",
+      "desc": "AI for wholesale distributors: cited chat, an agent that holds POs for approval, published eval scores.",
+      "tech": [
+        "Python",
+        "RAG",
+        "Agents"
+      ],
+      "url": "https://github.com/geffaa/quayside"
+    },
+    {
+      "id": "relay-crm",
+      "name": "Relay CRM",
+      "tag": "CRM",
+      "desc": "Pipeline, contacts and a WhatsApp inbox in one place, with AI summaries that link to their sources.",
+      "tech": [
+        "Laravel",
+        "React",
+        "AI"
+      ],
+      "url": "https://github.com/geffaa/relay-crm"
+    },
+    {
+      "id": "telusur",
+      "name": "Telusur",
+      "tag": "RAG",
+      "desc": "Knowledge assistant that answers only from documents the asker may read, with citations and audit logs.",
+      "tech": [
+        "Python",
+        "pgvector",
+        "Next.js"
+      ],
+      "url": "https://github.com/geffaa/telusur"
+    },
+    {
+      "id": "weft",
+      "name": "Weft",
+      "tag": "Commerce ops",
+      "desc": "Keeps stock and orders correct across Medusa and Shopify, and pushes paid orders to Xero.",
+      "tech": [
+        "Node.js",
+        "Medusa",
+        "Shopify"
+      ],
+      "url": "https://github.com/geffaa/weft-commerce"
+    },
+    {
+      "id": "kilnworks",
+      "name": "Kilnworks",
+      "tag": "Odoo",
+      "desc": "Six custom Odoo 18 modules: approvals, payment providers, a REST API and a Shopify connector.",
+      "tech": [
+        "Odoo 18",
+        "Python",
+        "OWL"
+      ],
+      "url": "https://github.com/geffaa/kilnworks-odoo"
+    },
+    {
+      "id": "jaga",
+      "name": "Jaga",
+      "tag": "Web3",
+      "desc": "Non-custodial wallet safety console for Ethereum, Base, Arbitrum and Solana. Testnet only.",
+      "tech": [
+        "Solidity",
+        "Anchor",
+        "Next.js"
+      ],
+      "url": "https://github.com/geffaa/jaga"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "omnichannel-engagement-real-time-presence-routing-go",
+      "title": "Omnichannel Engagement: Real-Time Presence and Routing in Go",
+      "date": "2026-07-28"
+    },
+    {
+      "slug": "building-payment-guard-snap-fraud-aml-engine-spring-boot-kafka",
+      "title": "Payment Guard: Building a SNAP-Compliant Fraud Engine with Spring Boot and Kafka",
+      "date": "2026-07-27"
+    },
+    {
+      "slug": "architecting-autoscene-ai-video-generation-pipeline",
+      "title": "AutoScene: Architecting an AI Video Pipeline That Survives Failure",
+      "date": "2026-07-18"
+    },
+    {
+      "slug": "building-transactiq-real-time-transaction-intelligence-go-kafka-clickhouse",
+      "title": "TransactIQ: Real-Time Transaction Intelligence with Go, Kafka and ClickHouse",
+      "date": "2026-06-25"
+    }
+  ],
+  "stack": [
+    {
+      "group": "Languages",
+      "icons": [
+        "ts",
+        "js",
+        "go",
+        "java",
+        "php",
+        "py",
+        "solidity"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "icons": [
+        "react",
+        "nextjs",
+        "vue",
+        "nuxtjs",
+        "tailwind"
+      ]
+    },
+    {
+      "group": "Backend",
+      "icons": [
+        "nodejs",
+        "laravel",
+        "dotnet",
+        "spring",
+        "kafka"
+      ]
+    },
+    {
+      "group": "Data",
+      "icons": [
+        "postgres",
+        "mysql",
+        "mongodb",
+        "redis",
+        "elasticsearch"
+      ]
+    },
+    {
+      "group": "Cloud & tools",
+      "icons": [
+        "docker",
+        "aws",
+        "gcp",
+        "azure",
+        "githubactions",
+        "linux",
+        "git",
+        "figma"
+      ]
+    }
+  ],
+  "excludeRepos": [
+    "geffaa"
+  ],
+  "labs": "Geffa Labs",
+  "heroChips": [
+    "Fullstack @ POSe.id",
+    "Founder @ Geffa Labs",
+    "Software Engineering @ UGM"
+  ],
+  "terminal": {
+    "ticker": "GEFFA",
+    "exchange": "FULLSTACK · BACKEND · AI · WEB3",
+    "headline": "I ship production systems, end to end.",
+    "projects": [
+      {
+        "id": "hypertek100",
+        "name": "Hypertek100",
+        "tag": "Web3 gaming",
+        "desc": "Web3 game + NFT marketplace on Base mainnet, with Stripe payments.",
+        "tech": [
+          "Next.js",
+          "Solidity",
+          "Base"
+        ],
+        "url": "https://yodhimasgeffananda.com/portfolio/hypertek100",
+        "sym": "HYPR",
+        "status": "LIVE"
+      },
+      {
+        "id": "payment-guard",
+        "name": "Payment Guard",
+        "tag": "Fintech",
+        "desc": "SNAP payment aggregator with a real-time fraud and AML rule engine.",
+        "tech": [
+          "Java",
+          "Spring Boot",
+          "Kafka"
+        ],
+        "url": "https://yodhimasgeffananda.com/portfolio/payment-guard",
+        "sym": "PAYG",
+        "status": "CASE STUDY"
+      },
+      {
+        "id": "omnichannel",
+        "name": "Omnichannel",
+        "tag": "Realtime",
+        "desc": "Support gateway: WebSocket agents, least-busy routing, Redis presence.",
+        "tech": [
+          "Go",
+          "Redis",
+          "WebSocket"
+        ],
+        "url": "https://yodhimasgeffananda.com/portfolio/omnichannel-engagement",
+        "sym": "OMNI",
+        "status": "CASE STUDY"
+      },
+      {
+        "id": "quayside",
+        "name": "Quayside",
+        "tag": "AI",
+        "desc": "AI for distributors: cited chat, PO agent, published eval scores.",
+        "tech": [
+          "Python",
+          "RAG",
+          "Agents"
+        ],
+        "url": "https://github.com/geffaa/quayside",
+        "sym": "QUAY",
+        "status": "OPEN SOURCE"
+      },
+      {
+        "id": "relay-crm",
+        "name": "Relay CRM",
+        "tag": "CRM",
+        "desc": "Sales CRM with a WhatsApp inbox and AI summaries that cite sources.",
+        "tech": [
+          "Laravel",
+          "React",
+          "AI"
+        ],
+        "url": "https://github.com/geffaa/relay-crm",
+        "sym": "RLAY",
+        "status": "OPEN SOURCE"
+      },
+      {
+        "id": "telusur",
+        "name": "Telusur",
+        "tag": "RAG",
+        "desc": "Permission-aware RAG: answers only from docs you may read, cited.",
+        "tech": [
+          "Python",
+          "pgvector",
+          "Next.js"
+        ],
+        "url": "https://github.com/geffaa/telusur",
+        "sym": "TLSR",
+        "status": "OPEN SOURCE"
+      }
+    ],
+    "stack": [
+      "ts",
+      "go",
+      "java",
+      "php",
+      "py",
+      "react",
+      "nextjs",
+      "laravel",
+      "dotnet",
+      "spring",
+      "nodejs",
+      "postgres",
+      "redis",
+      "kafka",
+      "docker",
+      "aws"
+    ]
+  },
+  "receipt": {
+    "store": "GEFFA STORE",
+    "number": "GH-0001",
+    "joke": "Code that is already deployed cannot be returned.",
+    "projects": [
+      {
+        "name": "Hypertek100",
+        "status": "LIVE",
+        "note": "Web3 game + NFT marketplace on Base, Stripe payments",
+        "url": "https://yodhimasgeffananda.com/portfolio/hypertek100"
+      },
+      {
+        "name": "Payment Guard",
+        "status": "CASE STUDY",
+        "note": "Payment aggregator with real-time fraud checks (Java, Kafka)",
+        "url": "https://yodhimasgeffananda.com/portfolio/payment-guard"
+      },
+      {
+        "name": "Omnichannel",
+        "status": "CASE STUDY",
+        "note": "Live customer support routing in Go + Redis",
+        "url": "https://yodhimasgeffananda.com/portfolio/omnichannel-engagement"
+      },
+      {
+        "name": "Quayside",
+        "status": "OPEN SOURCE",
+        "note": "AI chat that cites sources + a purchase-order agent",
+        "url": "https://github.com/geffaa/quayside"
+      },
+      {
+        "name": "Relay CRM",
+        "status": "OPEN SOURCE",
+        "note": "Sales CRM with a WhatsApp inbox and AI summaries",
+        "url": "https://github.com/geffaa/relay-crm"
+      },
+      {
+        "name": "Telusur",
+        "status": "OPEN SOURCE",
+        "note": "Company document search that answers with citations",
+        "url": "https://github.com/geffaa/telusur"
+      }
+    ],
+    "stack": [
+      "TypeScript",
+      "Go",
+      "Java",
+      "PHP",
+      "Python",
+      "React",
+      "Next.js",
+      "Laravel",
+      ".NET",
+      "Spring Boot",
+      "Node.js",
+      "PostgreSQL",
+      "Redis",
+      "Kafka",
+      "Docker",
+      "AWS"
+    ]
+  },
+  "poster": {
+    "headliners": [
+      {
+        "name": "Hypertek100",
+        "note": "Web3 game + NFT marketplace · live on Base",
+        "url": "https://yodhimasgeffananda.com/portfolio/hypertek100"
+      },
+      {
+        "name": "Payment Guard",
+        "note": "Payments with real-time fraud checks · Java",
+        "url": "https://yodhimasgeffananda.com/portfolio/payment-guard"
+      },
+      {
+        "name": "Omnichannel",
+        "note": "Live support routing · Go + Redis",
+        "url": "https://yodhimasgeffananda.com/portfolio/omnichannel-engagement"
+      },
+      {
+        "name": "Quayside",
+        "note": "AI that cites its sources · Python",
+        "url": "https://github.com/geffaa/quayside"
+      }
+    ],
+    "support": [
+      {
+        "name": "Relay CRM",
+        "url": "https://github.com/geffaa/relay-crm"
+      },
+      {
+        "name": "Telusur",
+        "url": "https://github.com/geffaa/telusur"
+      },
+      {
+        "name": "Kilnworks",
+        "url": "https://github.com/geffaa/kilnworks-odoo"
+      },
+      {
+        "name": "Jaga",
+        "url": "https://github.com/geffaa/jaga"
+      }
+    ],
+    "stack": [
+      "Go",
+      "Java",
+      "TypeScript",
+      "PHP",
+      "Python",
+      "Laravel",
+      "Next.js",
+      ".NET",
+      "Kafka",
+      "Redis",
+      "Docker"
+    ]
+  }
+}
