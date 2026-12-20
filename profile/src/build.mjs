@@ -62,11 +62,14 @@ const T = (x, y, s, { size = 16, weight = 400, fill, anchor, mono, spacing, opac
   `<text x="${x}" y="${y}" font-family="${mono ? 'M' : 'O'}" font-size="${size}"${mono ? '' : ` font-weight="${weight}"`} fill="${fill}"${anchor ? ` text-anchor="${anchor}"` : ''}${spacing != null ? ` letter-spacing="${spacing}"` : ''}${opacity ? ` opacity="${opacity}"` : ''}>${esc(s)}</text>`;
 const lines = (x, y, arr, lh, o) => arr.map((l, i) => T(x, y + i * lh, l, o)).join('');
 const label = (x, y, s, fill, anchor) => T(x, y, s.toUpperCase(), { size: 12, fill, mono: true, spacing: 1.6, anchor });
+const ANIM = '@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes gy{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes gx{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes fl{50%{transform:translateY(-8px)}}'
+  + '.u{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.gy{transform-box:fill-box;transform-origin:50% 100%;animation:gy .9s cubic-bezier(.2,.7,.2,1) both}.gx{transform-box:fill-box;transform-origin:0 50%;animation:gx 1s cubic-bezier(.2,.7,.2,1) both}.sp{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}.fl{animation:fl 5s ease-in-out infinite}';
+const A = (cls, d, inner) => `<g class="${cls}" style="animation-delay:${d}s">${inner}</g>`;
 const fadeIn = (d = 0) => `<animate attributeName="opacity" from="0" to="1" begin="${d}s" dur="0.6s" fill="freeze"/>`;
 
 function svg(w, h, body, { fill, stroke, defs = '' } = {}) {
   const frame = fill ? `<rect x="4" y="4" width="${w - 8}" height="${h - 8}" rx="24" fill="${fill}"${stroke ? ` stroke="${stroke}"` : ''}/>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><style>${fontCss(body)}</style>${defs}<clipPath id="c"><rect x="4" y="4" width="${w - 8}" height="${h - 8}" rx="24"/></clipPath></defs>${frame}<g clip-path="url(#c)">${body}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><style>${ANIM}${fontCss(body)}</style>${defs}<clipPath id="c"><rect x="4" y="4" width="${w - 8}" height="${h - 8}" rx="24"/></clipPath></defs>${frame}<g clip-path="url(#c)">${body}</g></svg>`;
 }
 const LOGO = (x, y, s, fill) => `<g transform="translate(${x} ${y}) scale(${s / 515})" fill="${fill}"><path d="M145 0H403V80H183L85 177V300L128 352H300V435H95L0 340V150Z"/><path d="M240 185H515V395L400 515H340V458L430 370V265H240Z"/></g>`;
 const sparkle = (cx, cy, r, fill) => `<path d="M${cx} ${cy - r}C${cx + r * 0.12} ${cy - r * 0.12} ${cx + r * 0.12} ${cy - r * 0.12} ${cx + r} ${cy}C${cx + r * 0.12} ${cy + r * 0.12} ${cx + r * 0.12} ${cy + r * 0.12} ${cx} ${cy + r}C${cx - r * 0.12} ${cy + r * 0.12} ${cx - r * 0.12} ${cy + r * 0.12} ${cx - r} ${cy}C${cx - r * 0.12} ${cy - r * 0.12} ${cx - r * 0.12} ${cy - r * 0.12} ${cx} ${cy - r}Z" fill="${fill}"/>`;
@@ -101,8 +104,8 @@ function hero(t) {
     ${label(48, 58, 'github.com/' + data.login, t.limeText)}
     <rect x="${W - 236}" y="36" width="196" height="30" rx="15" fill="${C.lime}"/><circle cx="${W - 218}" cy="51" r="4" fill="${C.navy}"><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
     ${T(W - 206, 55, 'OPEN FOR PROJECTS', { size: 11, fill: C.navy, mono: true, spacing: 1.2 })}
-    ${T(44, 136, 'Yodhimas', { size: 76, weight: 900, fill: t.text, spacing: -2.5 })}
-    ${T(44, 212, 'Geffananda', { size: 76, weight: 900, fill: t.name === 'dark' ? C.lime : C.blue, spacing: -2.5 })}
+    ${A('u', 0.05, T(44, 136, 'Yodhimas', { size: 76, weight: 900, fill: t.text, spacing: -2.5 }))}
+    ${A('u', 0.2, T(44, 212, 'Geffananda', { size: 76, weight: 900, fill: t.name === 'dark' ? C.lime : C.blue, spacing: -2.5 }))}
     ${rot}
     ${chips}
     ${T(48, 334, `${data.site.replace('https://', '')}  ·  ${data.labs}  ·  ${data.email}`, { size: 12, fill: t.muted, mono: true })}`;
@@ -111,7 +114,7 @@ function hero(t) {
 
 function header(title, sub, color) {
   return (t) => svg(1000, 96, `
-    ${sparkle(30, 50, 14, color)}
+    ${A('sp', 0, sparkle(30, 50, 14, color))}
     ${T(56, 62, title, { size: 34, weight: 900, fill: t.text, spacing: -1 })}
     ${sub ? label(992, 60, sub, t.muted, 'end') : ''}`);
 }
@@ -124,20 +127,20 @@ function statsCard(g) {
     const bw = 52, gap = 22, x0 = 48, base = 330;
     const bars = g.months.map((m, i) => {
       const h = Math.max(10, (m.count / max) * 120);
-      return `<rect x="${x0 + i * (bw + gap)}" y="${base - h}" width="${bw}" height="${h}" rx="10" fill="${i === peak ? C.lime : '#FFFFFF'}" opacity="${i === peak ? 1 : 0.22}"/>${T(x0 + i * (bw + gap) + bw / 2, base + 26, m.label, { size: 13, fill: fg, mono: true, anchor: 'middle', opacity: 0.8 })}`;
+      return `${A('gy', 0.3 + i * 0.06, `<rect x="${x0 + i * (bw + gap)}" y="${base - h}" width="${bw}" height="${h}" rx="10" fill="${i === peak ? C.lime : '#FFFFFF'}" opacity="${i === peak ? 1 : 0.22}"/>`)}${T(x0 + i * (bw + gap) + bw / 2, base + 26, m.label, { size: 13, fill: fg, mono: true, anchor: 'middle', opacity: 0.8 })}`;
     }).join('');
     const tiles = [['Repos', g.repos], ['Pull requests', g.prs], ['Stars', g.stars], ['Followers', g.followers], ['Best streak', `${g.longest}d`], ['Active days', g.active]];
     const tw = 140, tg = 11;
     const tileSvg = tiles.map(([k, v], i) => {
       const x = 48 + i * (tw + tg);
-      return `<rect x="${x}" y="392" width="${tw}" height="120" rx="16" fill="#FFFFFF" opacity="0.1"/>${label(x + 18, 424, k, fg)}${T(x + 18, 482, typeof v === 'number' ? fmt(v) : v, { size: 38, weight: 900, fill: fg, spacing: -1 })}`;
+      return A('u', 0.9 + i * 0.08, `<rect x="${x}" y="392" width="${tw}" height="120" rx="16" fill="#FFFFFF" opacity="0.1"/>${label(x + 18, 424, k, fg)}${T(x + 18, 482, typeof v === 'number' ? fmt(v) : v, { size: 38, weight: 900, fill: fg, spacing: -1 })}`);
     }).join('');
     const body = `<rect width="${W}" height="${H}" fill="${bg}"/>
       <circle cx="${W}" cy="0" r="260" fill="${C.blueDeep}" opacity="0.55"/>
       ${rings(W - 60, 60, 6, 32, '#FFFFFF', 0.22)}
-      ${sparkle(880, 170, 30, C.lime)}
+      ${A('sp', 0, sparkle(880, 170, 30, C.lime))}
       ${label(48, 64, `GitHub · since ${g.since}`, C.lime)}
-      ${T(42, 160, fmt(g.total), { size: 112, weight: 900, fill: fg, spacing: -5 })}
+      ${A('u', 0.05, T(42, 160, fmt(g.total), { size: 112, weight: 900, fill: fg, spacing: -5 }))}
       ${T(370, 120, 'contributions,', { size: 26, weight: 800, fill: fg })}
       ${T(370, 154, 'all time', { size: 26, weight: 800, fill: fg })}
       ${T(370, 182, `+${fmt(g.year)} in the last 12 months`, { size: 14, fill: fg, mono: true, opacity: 0.85 })}
@@ -151,10 +154,10 @@ function languagesCard(g) {
     const top = g.langs.slice(0, 6), sum = top.reduce((a, l) => a + l.size, 0);
     const W = 1000;
     let x = 48;
-    const bar = top.map((l) => { const w = (l.size / sum) * 904; const r = `<rect x="${x.toFixed(1)}" y="96" width="${Math.max(w - 6, 4).toFixed(1)}" height="34" rx="10" fill="${l.color}"/>`; x += w; return r; }).join('');
+    const bar = top.map((l, i) => { const w = (l.size / sum) * 904; const r = A('gx', 0.2 + i * 0.12, `<rect x="${x.toFixed(1)}" y="96" width="${Math.max(w - 6, 4).toFixed(1)}" height="34" rx="10" fill="${l.color}"/>`); x += w; return r; }).join('');
     const legend = top.map((l, i) => {
       const lx = 48 + i * 152;
-      return `${T(lx, 182, ((l.size / sum) * 100).toFixed(0) + '%', { size: 30, weight: 900, fill: t.text, spacing: -1 })}<rect x="${lx}" y="196" width="10" height="10" rx="3" fill="${l.color}"/>${T(lx + 18, 206, l.name, { size: 13, weight: 600, fill: t.muted })}`;
+      return A('u', 0.4 + i * 0.08, `${T(lx, 182, ((l.size / sum) * 100).toFixed(0) + '%', { size: 30, weight: 900, fill: t.text, spacing: -1 })}<rect x="${lx}" y="196" width="10" height="10" rx="3" fill="${l.color}"/>${T(lx + 18, 206, l.name, { size: 13, weight: 600, fill: t.muted })}`);
     }).join('');
     return svg(W, 250, `${label(48, 62, 'Languages · public repos by bytes', t.limeText)}${T(952, 62, 'Top: ' + top[0].name, { size: 14, weight: 800, fill: t.text, anchor: 'end' })}${bar}${legend}`, { fill: t.surface, stroke: t.line });
   };
@@ -169,7 +172,7 @@ function nowCard() {
     ${lines(44, 120, wrap(n.title, 30, 400, 900, 2), 36, { size: 30, weight: 900, fill: fg, spacing: -0.8 })}
     ${n.lines.map((l, i) => {
       const w = wrap(l, 14, 380, 400, 2);
-      return `${T(44, 226 + i * 50, '→', { size: 15, fill: fg, mono: true })}${lines(68, 226 + i * 50, w, 19, { size: 14, weight: 600, fill: fg })}`;
+      return A('u', 0.3 + i * 0.15, `${T(44, 226 + i * 50, '→', { size: 15, fill: fg, mono: true })}${lines(68, 226 + i * 50, w, 19, { size: 14, weight: 600, fill: fg })}`);
     }).join('')}`;
   return svg(500, 400, body, { fill: bg });
 }
@@ -177,10 +180,10 @@ function nowCard() {
 function experienceCard(t) {
   const rows = data.experience.map((e, i) => {
     const y = 118 + i * 66, col = ACCENTS[i % ACCENTS.length];
-    return `<rect x="44" y="${y - 22}" width="6" height="46" rx="3" fill="${col}"/>
+    return A('u', 0.15 + i * 0.12, `<rect x="44" y="${y - 22}" width="6" height="46" rx="3" fill="${col}"/>
       ${T(66, y, e.company, { size: 18, weight: 800, fill: t.text })}
       ${T(66, y + 21, e.role, { size: 13, fill: t.muted })}
-      ${T(456, y, e.period, { size: 11, fill: t.muted, mono: true, anchor: 'end' })}`;
+      ${T(456, y, e.period, { size: 11, fill: t.muted, mono: true, anchor: 'end' })}`);
   }).join('');
   return svg(500, 400, `${label(44, 63, 'Experience', t.limeText)}${rows}`, { fill: t.surface, stroke: t.line });
 }
@@ -219,7 +222,7 @@ function projectCard(p, i) {
       `<rect x="230" y="-20" width="110" height="110" rx="24" fill="${on}" opacity="0.12" transform="rotate(18 285 35)"/>`,
       `${rings(320, 0, 4, 26, on, 0.25)}`,
     ][i % 3];
-    const body = `<rect x="4" y="4" width="326" height="112" fill="${col}"/>${shape}
+    const body = `<rect x="4" y="4" width="326" height="112" fill="${col}"/>${A('fl', i * 0.4, shape)}
       ${T(26, 46, String(i + 1).padStart(2, '0'), { size: 13, fill: on, mono: true })}
       ${label(308, 46, p.tag, on, 'end')}
       ${T(26, 96, p.name, { size: 28, weight: 900, fill: on, spacing: -0.8 })}
@@ -249,7 +252,7 @@ function postCard(p, i) {
   return (t) => {
     const col = [C.coral, C.blue, C.amber, C.violet][i % 4];
     const date = new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    const body = `<circle cx="470" cy="30" r="64" fill="${col}" opacity="0.16"/>${sparkle(452, 48, 12, col)}
+    const body = `<circle cx="470" cy="30" r="64" fill="${col}" opacity="0.16"/>${A('sp', 0, sparkle(452, 48, 12, col))}
       ${label(40, 56, date, t.limeText)}
       ${lines(40, 94, wrap(p.title, 19, 410, 800, 3), 26, { size: 19, weight: 800, fill: t.text })}
       ${T(40, 178, 'Read the post →', { size: 12, fill: t.muted, mono: true })}`;
@@ -265,7 +268,7 @@ function stackCard(mode) {
       body += `<rect x="48" y="${y - 40}" width="6" height="40" rx="3" fill="${ACCENTS[gi % 5]}"/>${T(68, y - 14, g.group, { size: 17, weight: 800, fill: t.text })}`;
       g.icons.forEach((ic, i) => {
         const inner = readFileSync(P('assets', 'icons', `${ic}-${mode}.svg`), 'utf8').trim().replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-        body += `<svg x="${250 + i * 60}" y="${y - 46}" width="50" height="50" viewBox="0 0 256 256">${inner}</svg>`;
+        body += A('u', 0.1 + gi * 0.12 + i * 0.04, `<svg x="${250 + i * 60}" y="${y - 46}" width="50" height="50" viewBox="0 0 256 256">${inner}</svg>`);
       });
     });
     return svg(1000, y + 44, body, { fill: t.surface, stroke: t.line });
@@ -288,8 +291,8 @@ function footerCard() {
   const W = 1000, H = 240, bg = C.lime, fg = C.navy;
   const body = `<rect width="${W}" height="${H}" fill="${bg}"/>
     <circle cx="${W - 40}" cy="${H + 30}" r="170" fill="${C.blue}"/>
-    ${sparkle(W - 210, 70, 24, fg)}
-    ${LOGO(W - 150, 110, 80, C.lime)}
+    ${A('sp', 0, sparkle(W - 210, 70, 24, fg))}
+    ${A('fl', 0, LOGO(W - 150, 110, 80, C.lime))}
     ${label(48, 60, data.labs, fg)}
     ${T(44, 126, 'Let’s build something', { size: 50, weight: 900, fill: fg, spacing: -1.8 })}
     ${T(44, 180, 'that actually ships.', { size: 50, weight: 900, fill: fg, spacing: -1.8 })}
